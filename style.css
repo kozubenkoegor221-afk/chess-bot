@@ -1,0 +1,83 @@
+:root {
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #1b1b1b);
+  --hint: var(--tg-theme-hint-color, #8a8a8a);
+  --btn: var(--tg-theme-button-color, #2f7cf6);
+  --btn-text: var(--tg-theme-button-text-color, #ffffff);
+  --card: var(--tg-theme-secondary-bg-color, #f1f2f5);
+  --light: #eeeed2;
+  --dark: #769656;
+  --good: #2e9d4f;
+  --bad: #d64545;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; padding: 12px 12px 24px;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  max-width: 520px; margin-left: auto; margin-right: auto;
+}
+header h1 { font-size: 20px; margin: 0 0 10px; text-align: center; }
+.hidden { display: none !important; }
+button { font: inherit; cursor: pointer; border: none; }
+
+.tabs, .modes { display: flex; gap: 6px; background: var(--card); border-radius: 12px; padding: 4px; margin-bottom: 10px; }
+.tab, .mode { flex: 1; padding: 8px; border-radius: 9px; background: transparent; color: var(--text); }
+.tab.active, .mode.active { background: var(--btn); color: var(--btn-text); }
+
+.stats { display: flex; justify-content: space-around; margin: 6px 0 8px; }
+.stats div { display: flex; flex-direction: column; align-items: center; }
+.stats b { font-size: 20px; }
+.stats span { font-size: 12px; color: var(--hint); }
+.puzzle-no { text-align: center; color: var(--hint); font-size: 13px; margin-bottom: 6px; }
+
+.board {
+  display: grid; grid-template-columns: repeat(8, 1fr);
+  width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 6px; overflow: hidden; user-select: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.sq { position: relative; display: flex; align-items: center; justify-content: center; }
+.sq.light { background: var(--light); }
+.sq.dark { background: var(--dark); }
+.sq.last { box-shadow: inset 0 0 0 100px rgba(255, 215, 0, .35); }
+.sq.selected { box-shadow: inset 0 0 0 100px rgba(47, 124, 246, .45); }
+.sq.hint { box-shadow: inset 0 0 0 4px #ffb300, inset 0 0 0 100px rgba(255, 179, 0, .35); }
+.sq.check { background: radial-gradient(circle, #ff4d4d 0%, rgba(255,77,77,.6) 40%, transparent 75%); }
+.sq.target::after {
+  content: ""; width: 28%; height: 28%; border-radius: 50%; background: rgba(0,0,0,.22);
+}
+.sq.target-capture::after {
+  content: ""; position: absolute; inset: 4%; border-radius: 50%;
+  border: 4px solid rgba(0,0,0,.25);
+}
+.piece {
+  font-size: min(10vw, 52px); line-height: 1;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols2", "Arial Unicode MS", serif;
+  z-index: 1;
+}
+.piece.white { color: #fff; text-shadow: 0 0 2px #000, 0 0 1px #000, 1px 1px 1px #000; }
+.piece.black { color: #1d1d1d; text-shadow: 0 0 1px #fff; }
+.coord { position: absolute; font-size: 10px; font-weight: 600; opacity: .7; }
+.coord.rank { top: 2px; left: 3px; }
+.coord.file { bottom: 1px; right: 3px; }
+.sq.light .coord { color: var(--dark); }
+.sq.dark .coord { color: var(--light); }
+
+.status { min-height: 44px; margin: 10px 0; text-align: center; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.status.good { color: var(--good); font-weight: 600; }
+.status.bad { color: var(--bad); font-weight: 600; }
+
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { flex: 1; padding: 12px; border-radius: 12px; background: var(--card); color: var(--text); }
+.btn:disabled { opacity: .45; }
+.btn.primary { background: var(--btn); color: var(--btn-text); flex-basis: 100%; font-weight: 600; }
+
+.lesson { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.lesson summary { font-weight: 600; cursor: pointer; }
+.lesson p { margin: 10px 0 0; line-height: 1.45; }
+
+.promo { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.promo-box { background: var(--bg); padding: 16px; border-radius: 14px; text-align: center; }
+.promo-choices { display: flex; gap: 8px; margin-top: 12px; justify-content: center; }
+.promo-btn { background: var(--dark); border-radius: 10px; width: 60px; height: 60px; font-size: 44px; }
