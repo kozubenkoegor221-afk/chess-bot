@@ -3,7 +3,7 @@ import { PUZZLES } from "./puzzles.js";
 import { LESSONS } from "./lessons.js";
 
 // ---- Налаштування ----
-const APP_NAME = "Шахові задачі"; // можна змінити на ім'я свого бота
+const APP_NAME = "Хід Конем"; // можна змінити на ім'я свого бота
 const STORAGE_KEY = "chess-trainer-v1";
 
 const tg = window.Telegram && window.Telegram.WebApp;
